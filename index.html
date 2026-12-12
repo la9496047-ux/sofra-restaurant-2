@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مطعم سُفرة | مشويات وأكل شرقي</title>
+<meta name="claude:search" content="موقع تجريبي لمطعم مشويات وأكل شرقي اسمه سفرة، بصفحة واحدة: قائمة طعام بتبويبات، ساعات العمل، وحجز طاولة. تصميم عربي من اليمين لليسار بألوان الأخضر الغامق والزعفران.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEECE6; --surface:#FFFFFF; --ink:#1B2B28; --muted:#5C6B67;
+  --brand:#0F3B3A; --on-brand:#F4F1E8; --accent:#F2B138; --sumac:#A23A2A; --line:#D6D3C9;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0C1917;--surface:#142623;--ink:#EAE8E0;--muted:#9DB0AB;--brand:#0A2928;--on-brand:#F4F1E8;--line:#2A3F3B;--sumac:#E0705C}
+}
+:root[data-theme="dark"]{--bg:#0C1917;--surface:#142623;--ink:#EAE8E0;--muted:#9DB0AB;--brand:#0A2928;--on-brand:#F4F1E8;--line:#2A3F3B;--sumac:#E0705C}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal',Tahoma,sans-serif;font-size:18px;line-height:1.8}
+h1,h2,h3{font-family:'Reem Kufi','Tajawal',Tahoma,sans-serif;margin:0;line-height:1.25}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:var(--brand);color:var(--on-brand);padding-top:env(safe-area-inset-top,0px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:'Reem Kufi',sans-serif;font-size:26px;font-weight:700;text-decoration:none}
+nav .links{display:flex;gap:22px;font-size:16px}
+nav .links a{text-decoration:none;opacity:.9}
+nav .links a:hover{opacity:1;color:var(--accent)}
+/* hero */
+.hero{background:var(--brand);color:var(--on-brand);position:relative;overflow:hidden;padding:72px 0 88px}
+.hero::before{content:"";position:absolute;inset:0;opacity:.09;
+  background:repeating-conic-gradient(from 45deg at 50% 50%,#fff 0 12.5%,transparent 0 25%) 0 0/46px 46px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(44px,8vw,92px);font-weight:700}
+.hero h1 span{display:block;color:var(--accent)}
+.hero p{max-width:30em;font-size:20px;opacity:.92;margin:18px 0 28px}
+.btn{display:inline-block;background:var(--accent);color:#1B1B14;font-weight:700;padding:12px 28px;border-radius:999px;border:0;font:700 18px 'Tajawal',sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--on-brand);border:2px solid var(--on-brand);margin-inline-start:10px}
+.plate{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--accent) 0 18%,var(--sumac) 18% 34%,#F4F1E8 34% 36%,#1d5a55 36% 62%,#F4F1E8 62% 64%,#0a2d2c 64%);box-shadow:0 0 0 10px rgba(244,241,232,.08);max-width:340px;margin-inline:auto;width:100%}
+/* sections */
+section{padding:72px 0}
+h2{font-size:clamp(32px,5vw,46px);margin-bottom:8px}
+.sub{color:var(--muted);margin:0 0 32px}
+/* menu */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tab{font:500 17px 'Tajawal',sans-serif;padding:8px 22px;border-radius:999px;border:2px solid var(--brand);background:transparent;color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--brand);color:var(--on-brand)}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.item{padding:16px 0;border-bottom:1px dashed var(--line)}
+.item div{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:20px}
+.item b{color:var(--sumac);white-space:nowrap}
+.item p{margin:2px 0 0;color:var(--muted);font-size:16px;line-height:1.6}
+.hero-art{background:none;box-shadow:0 12px 40px rgba(0,0,0,.35);border-radius:50%}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.gal figure{margin:0;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+.gal .art{padding:18px;display:flex;justify-content:center}
+.gal svg{width:100%;max-width:200px;height:auto}
+.gal figcaption{padding:12px 16px 16px;border-top:1px solid var(--line)}
+.gal figcaption b{display:block;font-family:'Reem Kufi',sans-serif;font-size:20px}
+.gal figcaption span{color:var(--muted);font-size:15px;line-height:1.5}
+.item{transition:background .2s,padding .2s}
+.item:hover{background:color-mix(in srgb,var(--accent) 12%,transparent);padding-inline:10px}
+@media (max-width:760px){.gal{grid-template-columns:1fr 1fr;gap:12px}}
+/* info */
+.info{background:var(--surface);border-block:1px solid var(--line)}
+.info .wrap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px}
+.info h3{font-size:24px;margin-bottom:6px}
+.info p{margin:0;color:var(--muted)}
+/* booking */
+.book{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px}
+label{display:block;font-weight:700;font-size:16px;margin:0 0 4px}
+input,select{width:100%;font:400 17px 'Tajawal',sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-bottom:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#ok{display:none;background:var(--brand);color:var(--on-brand);padding:14px 16px;border-radius:8px;margin-top:14px}
+#err{display:none;color:var(--sumac);margin:0 0 10px;font-size:16px}
+footer{background:var(--brand);color:var(--on-brand);padding:28px 0;text-align:center;font-size:15px}
+@media (max-width:760px){
+  nav .links a:not(:last-child){display:none}
+  .hero{padding:48px 0 56px}
+  .hero .wrap,.items,.info .wrap,.book{grid-template-columns:1fr}
+  .plate{max-width:200px;order:-1}
+  .items{gap:0}
+  section{padding:52px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">سُفرة</a>
+  <div class="links"><a href="#menu">القائمة</a><a href="#hours">المواعيد</a><a href="#reserve">احجز طاولتك</a></div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>على الفحم<span>زي بيتنا</span></h1>
+    <p>مشويات على الفحم، وأكل شرقي متحضّر من الصبح. السفرة هنا بتتمدّ لحد ما الكل يشبع.</p>
+    <a class="btn" href="#reserve">احجز طاولة</a><a class="btn ghost" href="#menu">شوف القائمة</a>
+  </div>
+  <svg class="plate hero-art" viewBox="0 0 340 340" role="img" aria-label="طبق مشويات على الفحم"><circle cx="170" cy="170" r="160" fill="#F4F1E8"/><circle cx="170" cy="170" r="132" fill="none" stroke="#0F3B3A" stroke-width="3" opacity=".35"/><g stroke-linecap="round"><line x1="50" y1="120" x2="290" y2="120" stroke="#C9B38A" stroke-width="5"/><line x1="50" y1="170" x2="290" y2="170" stroke="#C9B38A" stroke-width="5"/><line x1="50" y1="220" x2="290" y2="220" stroke="#C9B38A" stroke-width="5"/></g><g fill="#7A3B22"><rect x="78" y="104" width="184" height="32" rx="16"/><rect x="78" y="154" width="184" height="32" rx="16"/><rect x="78" y="204" width="184" height="32" rx="16"/></g><g stroke="#4A2112" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M110 108v24M142 108v24M174 108v24M206 108v24M238 108v24M110 158v24M142 158v24M174 158v24M206 158v24M238 158v24M110 208v24M142 208v24M174 208v24M206 208v24M238 208v24"/></g><circle cx="262" cy="270" r="20" fill="#C7402D"/><circle cx="80" cy="270" r="22" fill="#F2B138"/><circle cx="80" cy="270" r="12" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/><g fill="#3E7D3A"><circle cx="170" cy="284" r="9"/><circle cx="150" cy="278" r="7"/><circle cx="190" cy="278" r="7"/><circle cx="125" cy="72" r="8"/><circle cx="215" cy="72" r="8"/></g></svg>
+</div></header>
+
+<section id="menu"><div class="wrap">
+  <h2>القائمة</h2>
+  <p class="sub">كل الأسعار بالجنيه المصري، والأطباق بتتقدّم مع العيش والسلطات.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="items" id="items" role="tabpanel"></div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <h2>من مطبخنا</h2>
+  <p class="sub">أطباق بتتحضّر طازة كل يوم.</p>
+  <div class="gal">
+   <figure><div class="art" style="background:#0F3B3A"><svg viewBox="0 0 200 200" role="img" aria-label="مشكل مشويات"><circle cx="100" cy="100" r="90" fill="#F4F1E8"/><circle cx="100" cy="100" r="72" fill="none" stroke="#D6D3C9" stroke-width="2"/><g fill="#7A3B22"><rect x="45" y="68" width="110" height="18" rx="9"/><rect x="45" y="96" width="110" height="18" rx="9"/><rect x="45" y="124" width="110" height="18" rx="9"/></g><g stroke="#4A2112" stroke-width="3" stroke-linecap="round" opacity=".6"><path d="M65 71v12M85 71v12M105 71v12M125 71v12M65 99v12M85 99v12M105 99v12M125 99v12M65 127v12M85 127v12M105 127v12M125 127v12"/></g><circle cx="150" cy="160" r="12" fill="#C7402D"/><circle cx="50" cy="160" r="13" fill="#F2B138"/></svg></div><figcaption><b>مشكل مشويات</b><span>كفتة وكباب وريش على الفحم</span></figcaption></figure>
+   <figure><div class="art" style="background:#1d5a55"><svg viewBox="0 0 200 200" role="img" aria-label="ملوخية"><circle cx="100" cy="100" r="90" fill="#E8E2D0"/><circle cx="100" cy="100" r="74" fill="#2F6B35"/><g fill="none" stroke="#58A05A" stroke-width="4" stroke-linecap="round"><path d="M50 90q25-25 50 0t50 0"/><path d="M52 115q24-22 48 0t48 0"/><path d="M65 140q20-16 40 0t30 0"/></g><g fill="#E8C46A"><circle cx="80" cy="70" r="3"/><circle cx="120" cy="80" r="3"/><circle cx="95" cy="125" r="3"/><circle cx="130" cy="130" r="3"/></g><ellipse cx="150" cy="150" rx="26" ry="18" fill="#fff"/><ellipse cx="150" cy="146" rx="20" ry="10" fill="#F4F1E8"/></svg></div><figcaption><b>ملوخية بالتقلية</b><span>ومعاها رز أبيض سخن</span></figcaption></figure>
+   <figure><div class="art" style="background:#A23A2A"><svg viewBox="0 0 200 200" role="img" aria-label="حمص بالطحينة"><circle cx="100" cy="100" r="90" fill="#F4F1E8"/><circle cx="100" cy="100" r="66" fill="#E6C98F"/><circle cx="100" cy="100" r="46" fill="none" stroke="#D1AE6B" stroke-width="5"/><circle cx="100" cy="100" r="28" fill="#C9A227" opacity=".7"/><g fill="#EBD9AE" stroke="#C9B07A"><circle cx="92" cy="96" r="7"/><circle cx="108" cy="98" r="7"/><circle cx="100" cy="112" r="7"/></g><g fill="#B5301F"><circle cx="62" cy="80" r="2.5"/><circle cx="140" cy="90" r="2.5"/><circle cx="70" cy="128" r="2.5"/><circle cx="132" cy="128" r="2.5"/></g><path d="M150 38l22 20-26 8zM38 150l24 12-20 18z" fill="#D9B877"/></svg></div><figcaption><b>حمص بالطحينة</b><span>بزيت الزيتون والكمون</span></figcaption></figure>
+   <figure><div class="art" style="background:#7A3B22"><svg viewBox="0 0 200 200" role="img" aria-label="أم علي"><circle cx="100" cy="100" r="90" fill="#EDE7D6"/><circle cx="100" cy="100" r="72" fill="#F3DFA9"/><path d="M45 100q28-30 55 0t55 0" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/><g fill="#8C5A2B"><circle cx="70" cy="70" r="5"/><circle cx="125" cy="68" r="5"/><circle cx="82" cy="130" r="5"/><circle cx="130" cy="125" r="5"/></g><g fill="#7FA33F"><circle cx="100" cy="60" r="4"/><circle cx="58" cy="108" r="4"/><circle cx="148" cy="100" r="4"/><circle cx="105" cy="140" r="4"/></g><g fill="#5B2A3A"><circle cx="90" cy="85" r="3"/><circle cx="112" cy="118" r="3"/></g></svg></div><figcaption><b>أم علي</b><span>بالمكسرات والقشطة، سخنة</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="info" id="hours"><div class="wrap">
+  <div><h3>المواعيد</h3><p>كل يوم من 12 الضهر لحد 2 بعد نص الليل. الجمعة من 1 الضهر.</p></div>
+  <div><h3>العنوان</h3><p>شارع الجمهورية، وسط البلد، أسيوط.</p></div>
+  <div><h3>اتصل بينا</h3><p dir="ltr" style="text-align:right">0100 000 0000</p></div>
+</div></section>
+
+<section id="reserve"><div class="wrap book">
+  <div>
+    <h2>احجز طاولتك</h2>
+    <p class="sub">املا البيانات وهنكلمك نأكد الحجز في خلال ساعة. الحجز لحد 12 فرد.</p>
+  </div>
+  <div class="card">
+    <label for="n">الاسم</label><input id="n" autocomplete="name">
+    <label for="p">رقم الموبايل</label><input id="p" type="tel" inputmode="tel" dir="ltr" style="text-align:right">
+    <div class="row">
+      <div><label for="d">اليوم</label><input id="d" type="date"></div>
+      <div><label for="t">الساعة</label><input id="t" type="time" value="20:00"></div>
+    </div>
+    <label for="g">عدد الأفراد</label>
+    <select id="g"></select>
+    <p id="err" role="alert"></p>
+    <button class="btn" id="go" type="button">أكّد الحجز</button>
+    <div id="ok" role="status"></div>
+  </div>
+</div></section>
+
+<footer>© 2026 مطعم سُفرة. موقع تجريبي.</footer>
+
+<script>
+const MENU={
+ "المشويات":[["مشكل مشويات","كفتة وكباب وريش وفراخ على الفحم، يكفي فردين",320],["كباب حلة","لحم ضاني بصلصة الطماطم والبصل المحمّر",210],["ريش ضاني","ريش مشوية بالتتبيلة البيتي",290],["فراخ مشوية","نص فرخة متبّلة بالليمون والثوم",130],["كفتة مشوية","كفتة بقرّي بالبقدونس والبصل",150],["شيش طاووق","صدور فراخ متبّلة بالزبادي",140]],
+ "الأكل الشرقي":[["ملوخية بالأرانب","ملوخية خضرا بالتقلية ومعاها رز",170],["محشي مشكل","كوسة وفلفل وورق عنب بالرز المبهّر",110],["فتة شاورما","عيش مقرمش ورز وصلصة خل وتوم",160],["طاجن بامية","بامية باللحمة في الفرن",180],["كشري سُفرة","بالتقلية المقرمشة والدقة الحارة",60],["حمام محشي","حمامة بالفريك ومعاها رز",150]],
+ "مقبلات":[["حمص بالطحينة","بزيت الزيتون والكمون",45],["بابا غنوج","باذنجان مشوي بالطحينة",45],["سلطة بلدي","خيار وطماطم وجرجير وليمون",30],["متبّل","باذنجان مشوي بالتوم والخل",40],["بطاطس مقرمشة","مع صوص الثوم",35],["ورق عنب","بالليمون، 6 قطع",50]],
+ "حلويات":[["أم علي","بالمكسرات والقشطة، تتقدّم سخنة",65],["كنافة بالقشطة","بشربات خفيف",70],["رز بلبن","بالقرفة والمكسرات",35],["بسبوسة","مع كوب قشطة",40]],
+ "مشروبات":[["شاي بالنعناع","براد صغير",20],["قهوة تركي","سادة أو مظبوط",25],["ليمون بالنعناع","عصير طازة",40],["قمر الدين","بارد",30],["كركديه","حلو أو سادة",25],["سحلب","بالمكسرات والقرفة",45]]
+};
+const tabs=document.getElementById('tabs'),items=document.getElementById('items');
+function show(c){
+  [...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.textContent===c));
+  items.innerHTML='';
+  MENU[c].forEach(([n,d,p])=>{
+    const e=document.createElement('div');e.className='item';
+    const top=document.createElement('div');
+    const a=document.createElement('span');a.textContent=n;
+    const b=document.createElement('b');b.textContent=p+' ج';
+    top.append(a,b);
+    const q=document.createElement('p');q.textContent=d;
+    e.append(top,q);items.append(e);
+  });
+}
+Object.keys(MENU).forEach(c=>{
+  const b=document.createElement('button');b.className='tab';b.type='button';b.setAttribute('role','tab');
+  b.textContent=c;b.onclick=()=>show(c);tabs.append(b);
+});
+show('المشويات');
+const g=document.getElementById('g');
+for(let i=1;i<=12;i++){const o=document.createElement('option');o.value=i;o.textContent=i+(i===1?' فرد':' أفراد');if(i===4)o.selected=true;g.append(o);}
+const d=document.getElementById('d');
+const today=new Date().toISOString().slice(0,10);d.min=today;d.value=today;
+document.getElementById('go').onclick=()=>{
+  const n=document.getElementById('n').value.trim(),p=document.getElementById('p').value.trim();
+  const err=document.getElementById('err'),ok=document.getElementById('ok');
+  ok.style.display='none';
+  if(!n||p.replace(/\D/g,'').length<10){err.textContent='اكتب الاسم ورقم موبايل صحيح عشان نقدر نتواصل معاك.';err.style.display='block';return;}
+  err.style.display='none';
+  ok.textContent='تم تسجيل الحجز يا '+n+': '+g.value+' أفراد يوم '+d.value+' الساعة '+document.getElementById('t').value+'. هنتصل بيك للتأكيد.';
+  ok.style.display='block';
+};
+</script>
+</body>
+</html>
